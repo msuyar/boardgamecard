@@ -165,6 +165,27 @@ details.group .fold-body{margin-top:10px}
 .sw span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sw[aria-checked="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--ink)}
 .kindpick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.bandpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.bandpick .kp{padding:9px 4px 8px;text-align:center}
+.bandpick .kp b{font:600 18px/1 var(--f-mono);color:var(--ink)}
+/* Lair arena (GDD 12.2): two 3x3 grids per skill, where it can be used from and the squares it affects, each on the heroes' or the villain's side,
+   blue for the heroes and red for the villain. Columns are the lines: Used from is back→front left to right. Affects on the other side is
+   drawn front→back, so the fronts face each other; Affects on the same side is drawn like Used from, since it is the same grid. */
+.sidepick{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.sidepick button{border:0;background:none;padding:6px 12px;border-radius:6px;cursor:pointer;font:500 12px/1 var(--f-ui);color:var(--muted)}
+.sidepick button:hover{color:var(--ink)}
+.sidepick button[aria-checked="true"]{background:var(--accent);color:var(--accent-ink)}
+.arena-ends{display:flex;justify-content:space-between;width:140px;font:500 10.5px/1 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.arenas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.arena{display:grid;gap:6px;justify-items:center;min-width:0}
+.arena h3{margin:0;font:600 12px/1 var(--f-ui);color:var(--ink)}
+.arena-grid{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);gap:4px}
+.ac{border:1px solid var(--line);border-radius:7px;background:var(--field);cursor:pointer;padding:0}
+.ac:hover{border-color:var(--muted)}
+.ac[aria-pressed="true"]{border-color:var(--ac);background:var(--ac);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.arena[data-side="heroes"]{--ac:#3f86c4}
+.arena[data-side="villain"]{--ac:#c8462f}
+.arena-btns{display:flex;gap:10px}
 .kp{display:grid;justify-items:center;gap:5px;padding:10px 0 7px;border:1px solid var(--line);border-radius:9px;background:var(--field);cursor:pointer;font-size:11px;font-weight:500;color:var(--muted)}
 .kp svg{width:24px;height:24px;display:block;color:var(--ink)}
 .kp:hover{border-color:var(--muted)}
@@ -227,6 +248,10 @@ details.group .fold-body{margin-top:10px}
 .deck-empty{padding:18px 12px;border:1.5px dashed var(--line);border-radius:9px;color:var(--muted);font-size:13px;text-align:center;line-height:1.5}
 .deck-empty strong{display:block;color:var(--ink);font:400 16px var(--f-display);margin-bottom:4px}
 .deck-note{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
+/* The backup file row under the deck head: a button, what the file is and when it was last written. */
+.backup-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12px;line-height:1.4;color:var(--muted)}
+.backup-row[data-s="needs"] #backupNote,.backup-row[data-s="error"] #backupNote{color:var(--accent);font-weight:500}
+.backup-row #backupNote{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}
 kbd{font:500 11px/1 var(--f-mono);padding:2px 5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;background:var(--field);color:var(--ink)}
 .deck-pick{margin:-4px 0 0;font-size:12px;color:var(--muted)}
 .deck-pick strong{color:var(--ink);font-weight:600}
@@ -273,7 +298,7 @@ kbd{font:500 11px/1 var(--f-mono);padding:2px 5px;border:1px solid var(--line);b
 .med.ghost{background:radial-gradient(circle at 35% 30%,#8f8366 0%,#5a4f3a 50%,#2b251a 100%)}
 .med.ghost .med-in{background:radial-gradient(circle at 50% 45%,#1c2333 0%,#0e121c 100%);box-shadow:inset 0 0 0 .4cqw var(--gc),inset 0 0 1.8cqw var(--gc)}
 .med.ghost svg{opacity:.9}
-.setlogo{position:absolute;left:5cqw;top:4.8cqw;width:11cqw;height:11cqw;background-size:contain;background-repeat:no-repeat;background-position:center}
+.setlogo{position:absolute;right:5cqw;top:4.8cqw;width:11cqw;height:11cqw;background-size:contain;background-repeat:no-repeat;background-position:center}
 .parch{position:absolute;left:6.6cqw;right:6.6cqw;top:70.4cqw;bottom:17.4cqw;display:flex;flex-direction:column;padding:2cqw 3.2cqw 2cqw;border-radius:1.2cqw;
   background:var(--noise),radial-gradient(ellipse at 50% 40%,#f3e9d2 0%,#e6d6b4 70%,#d3bf96 100%);border:.55cqw solid #b08a4a;
   box-shadow:0 0 0 .4cqw #0b0f18,inset 0 0 2.4cqw rgba(110,80,30,.35)}
@@ -313,6 +338,46 @@ kbd{font:500 11px/1 var(--f-mono);padding:2px 5px;border:1px solid var(--line);b
 .pv .pips{display:flex;align-items:center;gap:.7cqw}
 .cost-plus{font:700 .9em/1 var(--f-ui);margin-right:.1em}
 .pl{font:600 2.2cqw/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:#c9a45c;white-space:nowrap}
+/* Generic resources: one bronze orb showing their total. */
+.med.gen{background:radial-gradient(circle at 35% 30%,#8f8366 0%,#5a4f3a 50%,#2b251a 100%);box-shadow:0 .6cqw 1.2cqw rgba(0,0,0,.55),0 0 0 .3cqw #0b0f18,0 0 3.2cqw #f6dc94aa}
+.med.gen .med-in{background:radial-gradient(circle at 35% 30%,#fbe7ae 0%,#c79a4a 55%,#6b4c1c 100%)}
+.med.gen b{font:700 6.4cqw/1 var(--f-display);color:#24180c}
+.med.gen b.long{font-size:4.6cqw}
+/* ---------- the horizontal card: skills and villain cards, no art ---------- */
+/* Used-from grid on the left (blue), name + rules + damage in the middle, affects grid on the right (red). */
+.card-wrap.wide{width:min(100%,640px)}
+.card.wide{aspect-ratio:88/63;border-radius:3.4cqw}
+.card.wide::before{content:"";position:absolute;inset:1.5cqw;border:.4cqw solid #b08a4a;border-radius:2.4cqw;pointer-events:none;
+  box-shadow:inset 0 0 0 .5cqw #0b0f18,inset 0 0 0 .75cqw rgba(201,164,92,.45)}
+.wbody{position:absolute;inset:3.8cqw;display:grid;grid-template-columns:23cqw minmax(0,1fr) 23cqw;gap:2.4cqw}
+.wside{display:grid;align-content:center;justify-items:center;gap:1cqw;min-width:0}
+.wlab{margin-bottom:.6cqw;font:700 2.3cqw/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:#f3e6c4;white-space:nowrap;text-shadow:0 .2cqw .4cqw rgba(0,0,0,.8)}
+/* A grid is blue on the heroes' side and red on the villain's: the colour says whose side it is, so the card prints no side name. */
+.wside.heroes{--g-on:#4f9ad8;--g-glow:#cfe6fa;--g-off:#1d2c46;--g-frame:#4f7fb5}
+.wside.villain{--g-on:#d8543b;--g-glow:#fbd2c6;--g-off:#3a1d22;--g-frame:#b5574a}
+.wends{display:flex;justify-content:space-between;width:100%;padding:0 .4cqw;font:600 1.6cqw/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:#c9a45c}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8cqw;width:100%;aspect-ratio:1;padding:1cqw;border-radius:1.4cqw;
+  background:#0b0f18;border:.5cqw solid var(--g-frame);box-shadow:0 .6cqw 1.4cqw rgba(0,0,0,.5)}
+.wgrid i{border-radius:.7cqw;background:var(--g-off);box-shadow:inset 0 0 0 .25cqw rgba(255,255,255,.08)}
+.wgrid i.on{background:var(--g-on);box-shadow:inset 0 0 0 .35cqw var(--g-glow),0 0 1.6cqw var(--g-on)}
+.wmid{display:flex;flex-direction:column;gap:2cqw;min-width:0}
+.wparch{flex:1;min-height:0;display:flex;flex-direction:column;padding:1.8cqw 2.4cqw;border-radius:1.2cqw;
+  background:var(--noise),radial-gradient(ellipse at 50% 40%,#f3e9d2 0%,#e6d6b4 70%,#d3bf96 100%);border:.45cqw solid #b08a4a;
+  box-shadow:0 0 0 .35cqw #0b0f18,inset 0 0 2cqw rgba(110,80,30,.35)}
+.card.wide .phead{padding-bottom:.8cqw;margin-bottom:1.1cqw}
+.card.wide .cname{font-size:calc(4.6cqw * var(--nfit))}
+.card.wide .ctype svg{width:3.4cqw;height:3.4cqw}
+.card.wide .ctype i{width:6cqw}
+.card.wide .ctype .tag{font-size:2cqw}
+.card.wide .rules-area{font-size:calc(3.5cqw * var(--fit))}
+.wplaques{flex:none;height:9.6cqw;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw}
+.card.wide .plaque{gap:.7cqw;border-radius:1.2cqw;border-width:.4cqw}
+.card.wide .pv{font-size:3.9cqw}
+.card.wide .pv.long{font-size:3.2cqw}
+.card.wide .pv.xlong{font-size:2.5cqw}
+.card.wide .plaque{padding:0 .6cqw}
+.card.wide .pl{font-size:1.7cqw}
+.ctype .tag{font:600 2.5cqw/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:#6e4f22;white-space:nowrap}
 .foot{position:absolute;left:9cqw;right:9cqw;bottom:3.7cqw;font:500 1.85cqw/1 var(--f-mono);letter-spacing:.04em;color:#8f8a7c;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ---------- cards / tiles switch ---------- */
@@ -330,8 +395,10 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
 .deck-item>.svc-pip{font-size:20px;margin-left:4px}
 
 /* ---------- the tile (sizes in cqw: 100cqw = tile width, square) ---------- */
-/* Art window on top, a name plate across its lower edge, then the base: two harvest medallions (+ on the left, − on the
-   right) around a parchment text box, or a service medallion, text box and HP plaque for settlements. */
+/* An arena tile (GDD 3.2): art window on top with the side's emblem, a name plate across its lower edge, then the base: what
+   the tile gives when picked after a defeat (left medallion), a parchment text box, and the HP dice rolled when it is drawn.
+   The frame is blue on the heroes' side and red on the villain's, like the skill cards' grids; the emblem (a shield or a
+   skull) says the same thing without relying on colour. */
 .tile-wrap{container-type:inline-size;width:min(100%,460px)}
 .tile{--tf:1;--tn:1;position:relative;width:100cqw;aspect-ratio:1;border-radius:3.4cqw;overflow:hidden;color:#2a1f12;font-family:var(--f-text);
   box-shadow:0 22px 44px -16px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.3)}
@@ -364,6 +431,29 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
   background:linear-gradient(180deg,#1f2a3e 0%,#0e1420 100%);padding-bottom:3cqw}
 .thp b{font:700 5cqw/1 var(--f-ui);color:#f3e6c4;font-variant-numeric:tabular-nums}
 .thp small{font:600 2.1cqw/1 var(--f-ui);letter-spacing:.06em;color:#c9a45c;white-space:nowrap}
+.tile.heroes{--side:#4f7fb5;--side-hi:#9cc4ee;--side-lo:#16294a}
+.tile.villain{--side:#b5574a;--side-hi:#f0a596;--side-lo:#4a1218}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1.1cqw var(--side),inset 0 0 0 1.5cqw rgba(0,0,0,.55)}
+.tile-badge{position:absolute;left:3.6cqw;top:3.6cqw;z-index:2;width:11.5cqw;height:11.5cqw;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,var(--side-hi) 0%,var(--side) 50%,var(--side-lo) 100%);box-shadow:0 0 0 .5cqw #b08a4a,0 0 0 .9cqw #0b0f18,0 .8cqw 1.6cqw rgba(0,0,0,.55)}
+.tile-badge svg{width:58%;height:58%;display:block}
+.tmed.wild .med-in{background:radial-gradient(circle at 35% 30%,#3a4357 0%,#1b2130 70%,#10141e 100%)}
+.tmed.wild .med-in svg{width:86%;height:86%}
+.thp b{letter-spacing:.02em}
+/* The tile tab: Heroes / Villain list filter, and the One tile / Whole pool view switch above the stage. */
+.tile-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.tile-tools p{margin:0;font-size:13px;color:var(--muted)}
+.pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;padding:20px 16px;border:1px solid var(--line);border-radius:14px;
+  background:radial-gradient(ellipse 70% 62% at 50% 34%,var(--stage-glow),var(--stage))}
+.pool .tile-wrap{width:100%}
+.pool .tile{box-shadow:0 10px 22px -10px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.3)}
+.pt{display:block;width:100%;padding:0;border:0;background:none;border-radius:12px;cursor:pointer;transition:transform .18s ease-out}
+.pt:hover{transform:translateY(-3px)}
+.pt:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.pt[aria-current="true"] .tile{box-shadow:0 0 0 3px var(--accent),0 12px 24px -10px rgba(0,0,0,.6)}
+.pool-group{grid-column:1/-1;margin:6px 0 -4px;font:600 11px/1 var(--f-ui);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.tile-side{margin:2px 0 0}
+@media (prefers-reduced-motion: reduce){.pt{transition:none}.pt:hover{transform:none}}
 
 /* ---------- touch screens ---------- */
 /* Fingers need about 44px targets, and 16px inputs stop phones zooming in on focus. */
@@ -390,7 +480,7 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
     <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M16 2 28 9v14l-12 7-12-7V9z"/><path d="M16 8l8 13H8z"/><path d="M4 9l4 12M28 9l-4 12M16 2v6M16 30l-8-9M16 30l8-9"/></svg>
     <div>
       <h1>Spellcard Forge</h1>
-      <p>Cards with dice damage for tiers I, II and III, and the board's tiles.</p>
+      <p>Cards with dice damage for tiers I, II and III, and the arena's tiles.</p>
     </div>
   </div>
   <div class="modes" role="tablist" aria-label="What to edit">
@@ -434,6 +524,33 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
       <p class="hint">The deck the card is shuffled into; the game simulation reads it. New cards start in the deck picked in the deck list.</p>
     </div>
 
+    <div class="group" id="skillGroup">
+      <h2>Skill <small id="skillCount"></small></h2>
+      <div class="bandpick" id="pickBand" role="radiogroup" aria-label="Skill band"></div>
+      <p class="hint">Each class has 3 basic, 2 semi-ultimate and 2 ultimate skills. A skill starts at tier I and goes up one tier per upgrade, to tier III. Every upgrade costs the same for every skill (1 of the hero's class element, or 2 of their race's element), so skills have no cost of their own.</p>
+    </div>
+
+    <div class="group" id="arenaGroup">
+      <h2>Lair arena <small>3×3, tap squares</small></h2>
+      <div class="arenas" id="arenas">
+        <div class="arena" data-g="usedFrom" data-s="usedFromSide">
+          <h3>Used from</h3>
+          <div class="sidepick" role="radiogroup" aria-label="Used from: whose side of the arena"><button type="button" role="radio" data-side="heroes" aria-checked="false">Heroes</button><button type="button" role="radio" data-side="villain" aria-checked="false">Villain</button></div>
+          <div class="arena-grid" role="group" aria-label="Squares the skill can be used from"></div>
+          <div class="arena-ends"><span>Back</span><span>Front</span></div>
+          <div class="arena-btns"><button type="button" class="linkbtn" data-all>All</button><button type="button" class="linkbtn" data-none>Clear</button></div>
+        </div>
+        <div class="arena" data-g="affects" data-s="affectsSide">
+          <h3>Affects</h3>
+          <div class="sidepick" role="radiogroup" aria-label="Affects: whose side of the arena"><button type="button" role="radio" data-side="heroes" aria-checked="false">Heroes</button><button type="button" role="radio" data-side="villain" aria-checked="false">Villain</button></div>
+          <div class="arena-grid" role="group" aria-label="Squares the skill affects"></div>
+          <div class="arena-ends"><span>Back</span><span>Front</span></div>
+          <div class="arena-btns"><button type="button" class="linkbtn" data-all>All</button><button type="button" class="linkbtn" data-none>Clear</button></div>
+        </div>
+      </div>
+      <p class="hint"><strong>Used from</strong>: the side and squares the user must stand on to use it. <strong>Affects</strong>: the side and squares it hits. An attack goes from the heroes' side to the villain's; a heal goes from the heroes' side to the heroes'. Each side has a back, a middle and a front line. A grid is blue on the heroes' side and red on the villain's. Used from runs back to front left to right. Affects on the other side runs front to back, so on the card the two fronts face each other across the name and rules; Affects on the same side runs back to front like Used from, because it is the same grid.</p>
+    </div>
+
     <div class="group">
       <h2>Main element</h2>
       <div class="swatches" id="swatches" role="radiogroup" aria-label="Main element"></div>
@@ -441,18 +558,20 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
     </div>
 
     <div class="group">
-      <h2>Name and cost</h2>
+      <h2 id="nameTitle">Name and cost</h2>
       <label class="field"><span>Name</span><input type="text" id="fName" data-f="name" maxlength="42" autocomplete="off"></label>
-      <label class="field"><span>Casting cost</span><input type="text" id="fCost" data-f="cost" maxlength="14" class="mono" autocomplete="off"></label>
-      <div class="pipbar" data-target="fCost"></div>
+      <div class="sub" id="costFields">
+      <label class="field"><span id="costLabel">Cost</span><input type="text" id="fCost" data-f="cost" maxlength="14" class="mono" autocomplete="off"></label>
+      <div class="pipbar" data-target="fCost" data-generic></div>
       <p class="warn" id="costWarn" hidden></p>
-      <p class="hint">Type letters or tap the orbs: <code>N</code> Nature, <code>A</code> Arcana, <code>R</code> Radiant, <code>V</code> Violence, <code>C</code> Calmness, <code>D</code> Demonic.</p>
+      <p class="hint">Type letters or tap the orbs: <code>N</code> Nature, <code>A</code> Arcana, <code>R</code> Radiant, <code>V</code> Violence, <code>C</code> Calmness, <code>D</code> Demonic. A number is generic resources of any element, so <code>1DD</code> is one of any kind plus two Demonic.</p>
       <details class="hint-more"><summary>How orbs are placed</summary>
-        <p>Each letter is one orb around the art. An element's first orb sits in its own seat and more spread to either side, up to 5, never into its opposite's seat. Opposites: Radiant–Demonic, Calmness–Violence, Arcana–Nature.</p>
+        <p>Each letter is one orb around the art. An element's first orb sits in its own seat and more spread to either side, up to 5, never into its opposite's seat. Opposites: Radiant–Demonic, Calmness–Violence, Arcana–Nature. Generic resources are one bronze orb showing their total, in the first free seat.</p>
       </details>
+      </div>
     </div>
 
-    <div class="group">
+    <div class="group" id="artGroup">
       <h2>Art</h2>
       <div class="drop" id="drop">
         <input type="file" id="fArt" accept="image/png,image/jpeg,image/webp,image/gif">
@@ -475,28 +594,28 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
       <h2>Text box</h2>
       <label class="field"><span>Rules text</span><textarea id="fRules" data-f="rules" rows="4"></textarea></label>
       <p class="warn" id="rulesWarn" hidden>Too long to fit on the card. Shorten the rules text, or switch off damage for more room.</p>
-      <label class="field"><span>Flavor text</span><textarea id="fFlavor" data-f="flavor" rows="2"></textarea></label>
+      <label class="field" id="flavorField"><span>Flavor text</span><textarea id="fFlavor" data-f="flavor" rows="2"></textarea></label>
       <p class="warn" id="flavorWarn" hidden>Too long for the flavor panel. Keep flavor to about one short sentence.</p>
       <p class="hint">Type <code>{2d6}</code> for an inline die, <code>{R}</code> for a color symbol, <code>*word*</code> for italics. Long text shrinks a little to fit.</p>
     </div>
 
     <div class="group">
-      <h2>Damage by tier <small>three plaques at the bottom</small></h2>
+      <h2><span id="dmgTitle">Damage by tier</span> <small>three plaques at the bottom</small></h2>
       <label class="toggle"><input type="checkbox" id="fHasDmg" data-f="hasDamage">This card deals damage</label>
       <div class="sub" id="dmgFields">
-      <h3 class="tierh">Tier I <small>hero levels 0–2</small></h3>
+      <h3 class="tierh"><span class="lvname">Tier I</span></h3>
       <div class="row3">
         <label class="field"><span>Dice</span><input type="number" id="fDmgN" data-f="dmg.count" min="0" max="30"></label>
         <div class="field"><span>Die</span><div class="diepick" id="pickDmg" data-f="dmg.die" role="group" aria-label="Tier I die"></div></div>
         <label class="field"><span>Bonus</span><input type="number" id="fDmgB" data-f="dmg.bonus" min="-99" max="99"></label>
       </div>
-      <h3 class="tierh">Tier II <small>hero levels 3–4</small></h3>
+      <h3 class="tierh"><span class="lvname">Tier II</span></h3>
       <div class="row3">
         <label class="field"><span>Dice</span><input type="number" id="fT2N" data-f="tier2.count" min="0" max="30"></label>
         <div class="field"><span>Die</span><div class="diepick" id="pickT2" data-f="tier2.die" role="group" aria-label="Tier II die"></div></div>
         <label class="field"><span>Bonus</span><input type="number" id="fT2B" data-f="tier2.bonus" min="-99" max="99"></label>
       </div>
-      <h3 class="tierh">Tier III <small>hero levels 5–6</small></h3>
+      <h3 class="tierh"><span class="lvname">Tier III</span></h3>
       <div class="row3">
         <label class="field"><span>Dice</span><input type="number" id="fT3N" data-f="tier3.count" min="0" max="30"></label>
         <div class="field"><span>Die</span><div class="diepick" id="pickT3" data-f="tier3.die" role="group" aria-label="Tier III die"></div></div>
@@ -545,6 +664,11 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
         <input type="file" id="fImport" accept="application/json,.json" hidden>
       </div>
     </div>
+    <div class="backup-row" id="backupRow" data-s="off" hidden>
+      <button class="btn btn-sm" type="button" id="btnBackup">Backup file…</button>
+      <span id="backupNote" aria-live="polite"></span>
+      <button class="linkbtn" type="button" id="btnUnlink" hidden>Unlink</button>
+    </div>
     <input type="search" id="deckSearch" placeholder="Search cards" aria-label="Search cards">
     <select id="deckFilter" aria-label="Deck to show, add to and export"></select>
     <p class="deck-pick" id="deckPick" hidden></p>
@@ -561,20 +685,10 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
       <label class="field"><span>Name</span><input type="text" id="tName" data-t="name" maxlength="32" autocomplete="off"></label>
     </div>
 
-    <div class="group" id="tResGroup">
-      <h2>Harvest <small>roll a d6</small></h2>
-      <div class="field"><span>+ resource, on a roll of 4–6</span><div class="swatches" id="tPlus" role="radiogroup" aria-label="Plus resource"></div></div>
-      <div class="field"><span>− resource, on a roll of 1–3</span><div class="swatches" id="tMinus" role="radiogroup" aria-label="Minus resource"></div></div>
-      <p class="hint">The two resources must differ. When a lackey dies here the tile is desecrated and the villain picks which one it keeps.</p>
-    </div>
-
-    <div class="group" id="tSetGroup">
-      <h2>Settlement <small id="tService"></small></h2>
-      <p class="hint" id="tServiceHint"></p>
-      <div class="row">
-        <label class="field"><span>HP</span><input type="number" id="tHpBase" data-t="hpBase" min="1" max="99"></label>
-        <label class="field"><span>+ HP per hero</span><input type="number" id="tHpPer" data-t="hpPerHero" min="0" max="20"></label>
-      </div>
+    <div class="group">
+      <h2>In the game <small id="tHp"></small></h2>
+      <p class="hint" id="tPoolInfo"></p>
+      <p class="hint" id="tGives"></p>
     </div>
 
     <div class="group">
@@ -596,12 +710,17 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
       <label class="field"><span>Rules text</span><textarea id="tRules" data-t="rules" rows="3"></textarea></label>
       <label class="field"><span>Flavor text</span><textarea id="tFlavor" data-t="flavor" rows="2"></textarea></label>
       <p class="warn" id="tTextWarn" hidden>Too long to fit on the tile. Shorten the rules or flavor text.</p>
-      <p class="hint">Type <code>{R}</code> for a color symbol and <code>*word*</code> for italics. The simulation reads the elements, services and HP, not this text.</p>
+      <p class="hint">Leave the rules text empty to show what the tile gives. Type <code>{R}</code> for a color symbol and <code>*word*</code> for italics. The simulation reads the tile's kind and element (data/arena/rules.json), not this text.</p>
     </div>
   </section>
 
   <section class="preview" aria-label="Tile preview">
-    <div class="stage"><div class="tile-wrap"><div class="tile" id="tile"></div></div></div>
+    <div class="tile-tools">
+      <div class="sidepick" role="radiogroup" aria-label="Show" id="tView"><button type="button" role="radio" data-view="one" aria-checked="true">One tile</button><button type="button" role="radio" data-view="pool" aria-checked="false">Whole pool</button></div>
+      <p id="tPoolNote"></p>
+    </div>
+    <div class="stage" id="tStage"><div class="tile-wrap"><div class="tile" id="tile" role="img"></div></div></div>
+    <div class="pool" id="tPool" hidden></div>
   </section>
 
   <aside class="deck panel" aria-label="Tiles">
@@ -612,6 +731,7 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
         <label class="btn btn-sm" for="fImport">Merge</label>
       </div>
     </div>
+    <div class="sidepick tile-side" role="radiogroup" aria-label="Whose tiles" id="tSide"><button type="button" role="radio" data-side="heroes" aria-checked="true">Heroes</button><button type="button" role="radio" data-side="villain" aria-checked="false">Villain</button></div>
     <ul class="deck-list" id="tileList"></ul>
     <p class="deck-note" id="tileNote"></p>
   </aside>
@@ -620,6 +740,8 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<!-- The arena deck that ships with the app, loaded into a browser that has no arena cards yet (see seedArenaDeck). -->
+<script src="decks/starter-deck.js"></script>
 <script>
 (() => {
   const $ = s => document.querySelector(s);
@@ -690,19 +812,46 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
     rare:     { label: 'Rare',     letter: 'R', gem: '#d9ae3c' },
     mythic:   { label: 'Mythic',   letter: 'M', gem: '#e5582a' }
   };
-  // Decks a card can belong to. The value is what the game simulation reads ("class:wizard").
+  // Decks a card can belong to. The value is what the game simulation reads ("class:warlock").
+  // Cards in a deck that is no longer listed (the cut Wizard, Druid and Paladin) keep their deck and show under "Other".
   const DECK_GROUPS = [
-    ['Classes', 'class', ['Wizard', 'Warlock', 'Barbarian', 'Cleric', 'Druid', 'Shaman', 'Paladin', 'Monk']],
+    ['Classes', 'class', ['Warlock', 'Barbarian', 'Cleric', 'Shaman', 'Artificer', 'Monk']],
     ['Races', 'race', ['Elf', 'Dwarf', 'Human', 'Orc', 'Robot', 'Dragonborn']],
     ['Villains', 'villain', ['Lich']],
+    ['Regalia', 'regalia', ['Lich']],
     ['Lackeys', 'lackey', ['Lich']],
-    ['Items', 'item', ['Weapon', 'Armor', 'Consumable']]
+    ['Items (hero slots)', 'item', ['Weapon', 'Armor', 'Consumable']]
   ];
   const DECKS = { '': 'No deck' };
-  for (const [g, pre, names] of DECK_GROUPS) for (const n of names) DECKS[`${pre}:${n.toLowerCase()}`] = pre === 'lackey' ? `${n} lackey` : n;
+  for (const [g, pre, names] of DECK_GROUPS) for (const n of names) DECKS[`${pre}:${n.toLowerCase()}`] = pre === 'lackey' ? `${n} lackey` : pre === 'regalia' ? `${n} regalia` : n;
   const deckLabel = v => DECKS[v] || v || 'No deck';
+  // A class card is a skill: it costs resources to upgrade. Each class has 3 basic, 2 semi-ultimate and 2 ultimate skills.
+  // `ap` is still stored (the band's usual cost) but hidden for now: no AP field and no AP on the card.
+  const BANDS = {
+    basic:    { label: 'Basic',         ap: 1, per: 3 },
+    semi:     { label: 'Semi-ultimate', ap: 2, per: 2 },
+    ultimate: { label: 'Ultimate',      ap: 3, per: 2 }
+  };
+  const isSkill = c => c.deck.startsWith('class:');
+  // Hero skills and the villain's cards are used in the 3x3 lair arena, on the heroes' or the villain's side.
+  // Squares are stored by line: 0–2 the back line, 3–5 the middle, 6–8 the front; within a line, lane 0 is drawn on top.
+  const hasArena = c => c.deck.startsWith('class:') || c.deck.startsWith('villain:');
+  const ARENA_ALL = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+  const ARENA_SIDES = { heroes: 'Heroes', villain: 'Villain' };
+  const ARENA_LINES = ['back', 'middle', 'front'];
+  // Lines are drawn as columns. Used from runs back→front left to right. Affects on the other side is flipped (front→back), so the
+  // fronts face each other; Affects on the user's own side is the same grid, so it is drawn the same way as Used from.
+  const affectsFlipped = c => c.affectsSide !== c.usedFromSide;
+  const arenaOrder = flip => [0, 1, 2].flatMap(lane => [0, 1, 2].map(col => (flip ? 2 - col : col) * 3 + lane));
+  const arenaCells = (v, d) => Array.isArray(v) ? [...new Set(v.map(Number).filter(n => Number.isInteger(n) && n >= 0 && n <= 8))].sort((a, b) => a - b) : d.slice();
+  // Items fill a hero's slots (1 weapon, 1 armor, 2 consumables) and regalia are the villain's; both are crafted with resources.
+  const isCrafted = c => c.deck.startsWith('item:') || c.deck.startsWith('regalia:');
+  const SLOTS = { 'item:weapon': 'Weapon', 'item:armor': 'Armor', 'item:consumable': 'Consumable' };
   const TIER_NAMES = ['Tier I', 'Tier II', 'Tier III'];
-  const DMG_TYPES = ['', 'acid','bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant', 'slashing', 'thunder', 'healing'];
+  // The game's damage types (GDD 3.3): each one leaves its own ruin when it breaks a tile. Healing marks a heal.
+  const DMG_TYPES = ['', 'physical', 'fire', 'lightning', 'arcane', 'radiant', 'necrotic', 'healing'];
+  // Older cards used the D&D list: the three physical types become Physical, force Arcane, thunder Lightning.
+  const OLD_DMG_TYPES = { bludgeoning: 'physical', piercing: 'physical', slashing: 'physical', force: 'arcane', thunder: 'lightning' };
   const LS_KEY = 'spellcard-forge.deck.v1';
   const UNDO_MS = 8000;
 
@@ -811,7 +960,7 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
       v: 2, id: null, name: 'Skyhorn Flare', color: 'R', cost: '2R', type: 'Spell — Evocation', rarity: 'uncommon',
       rules: 'Hurl a beam of lighthouse light at a creature you can see within 60 feet. It takes {2d6} radiant damage and sheds bright light until the start of your next turn.',
       flavor: '"The lamp never goes out. It only changes hands."',
-      kind: 'spell', deck: 'class:cleric', hasDamage: true,
+      kind: 'spell', deck: 'class:cleric', hasDamage: true, band: 'basic', ap: 1, usedFrom: [6, 7, 8], affects: [7, 4], usedFromSide: 'heroes', affectsSide: 'villain',
       dmg: { count: 2, die: 6, bonus: 0, type: 'radiant' }, tier2: { count: 4, die: 6, bonus: 0 }, tier3: { count: 6, die: 6, bonus: 0 },
       artist: '', number: '001', artId: null, artData: null, artX: 50, artY: 40, logoId: null, logoData: null
     };
@@ -819,7 +968,7 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
   function blankCard(color = 'R') {
     return {
       v: 2, id: null, name: 'New card', color, cost: color, type: 'Spell', rarity: 'common', rules: '', flavor: '',
-      kind: 'spell', deck: '', hasDamage: true,
+      kind: 'spell', deck: '', hasDamage: true, band: 'basic', ap: 1, usedFrom: ARENA_ALL.slice(), affects: [], usedFromSide: 'heroes', affectsSide: 'villain',
       dmg: { count: 1, die: 6, bonus: 0, type: '' }, tier2: { count: 3, die: 6, bonus: 0 }, tier3: { count: 5, die: 6, bonus: 0 },
       artist: '', number: '', artId: null, artData: null, artX: 50, artY: 50, logoId: null, logoData: null
     };
@@ -833,6 +982,18 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
     if (c.color !== '' && !COLORS[c.color]) c.color = 'R';
     if (!RARITY[c.rarity]) c.rarity = 'common';
     for (const k of ['name', 'cost', 'type', 'rules', 'flavor', 'artist', 'number', 'deck']) c[k] = String(c[k] ?? '');
+    // Per-tier level-up costs were tried and dropped. Skills now have no cost of their own (GDD 7.5); an old `cost` is kept but unused.
+    delete c.up1; delete c.up2; delete c.up3;
+    // Cards made before skills had bands start as basic 1 AP skills.
+    if (!BANDS[c.band]) c.band = 'basic';
+    c.ap = clamp(c.ap, 1, 3, BANDS[c.band].ap);
+    // Cards made before the arena can be used from any square and affect none until edited.
+    c.usedFrom = arenaCells(o.usedFrom, ARENA_ALL);
+    c.affects = arenaCells(o.affects, []);
+    // Without a side, a card is used from its owner's side and affects the other.
+    const home = c.deck.startsWith('villain:') ? 'villain' : 'heroes';
+    c.usedFromSide = ARENA_SIDES[o.usedFromSide] ? o.usedFromSide : home;
+    c.affectsSide = ARENA_SIDES[o.affectsSide] ? o.affectsSide : home === 'heroes' ? 'villain' : 'heroes';
     const dice = d => {
       d.count = clamp(d.count, 0, 30, 0); d.bonus = clamp(d.bonus, -99, 99, 0);
       d.die = DIE_SIDES.includes(+d.die) ? +d.die : 6;
@@ -854,6 +1015,7 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
     }
     dice(c.tier2); dice(c.tier3);
     delete c.up; delete c.upCost; delete c.hasUpcast;
+    c.dmg.type = OLD_DMG_TYPES[c.dmg.type] || c.dmg.type;
     c.dmg.type = DMG_TYPES.includes(c.dmg.type) ? c.dmg.type : '';
     // Cards saved before the switch existed always showed damage.
     c.hasDamage = typeof o.hasDamage === 'boolean' ? o.hasDamage : true;
@@ -911,6 +1073,12 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
     }
     return { seats, dropped };
   }
+  // The generic part of a cost as one label: "2DD" gives "2", "1X" gives "1X", "DD" gives "".
+  function genericText(str) {
+    const g = parseCost(str).pips.filter(p => p.g);
+    const n = g.filter(p => p.g !== 'X').reduce((s, p) => s + +p.g, 0);
+    return (n ? String(n) : '') + 'X'.repeat(g.filter(p => p.g === 'X').length);
+  }
   function costCounts(str) {
     const counts = {};
     for (const p of parseCost(str).pips) if (p.c) counts[p.c] = (counts[p.c] || 0) + 1;
@@ -920,13 +1088,29 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
   function renderCard() {
     const c = state.card, p = pal(c.color);
     const src = artSrc(c), logo = logoSrc(c);
+    const skill = isSkill(c);
+    // The orbs show the card's cost: an item's or regalia's crafting cost.
     const counts = costCounts(c.cost);
     cardEl.style.background = `var(--noise),${frameBackground(Object.keys(counts))}`;
-    const { seats, dropped } = seatOrbs(counts, c.color);
+    // Skills and villain cards are horizontal, with no art: the arena grids take its place.
+    const wide = hasArena(c);
+    cardEl.classList.toggle('wide', wide);
+    cardEl.parentElement.classList.toggle('wide', wide);
+    if (wide) { renderWide(c); return; }
+    let { seats, dropped } = seatOrbs(counts, c.color);
     // The seat facing the main element shows its opposite as an outline, when no orb took it.
     const ghostSeat = COLORS[c.color] ? (HOME[c.color] + 3) % 6 : -1;
+    // Generic pips (any element) are one bronze orb showing their total, in the first free seat clockwise from the top;
+    // the opposite's outlined seat is used last.
+    const gen = genericText(c.cost);
+    let genSeat = -1;
+    if (gen) {
+      const free = [0, 1, 2, 3, 4, 5].filter(i => !seats[i]).sort((a, b) => (a === ghostSeat) - (b === ghostSeat));
+      if (free.length) genSeat = free[0]; else dropped++;
+    }
     const meds = MEDALLIONS.map(([k, x, y], i) => {
       const pos = `left:${x}cqw;top:${y}cqw;`, orb = seats[i];
+      if (i === genSeat) return `<div class="med gen" style="${pos}"><div class="med-in"><b class="${gen.length > 1 ? 'long' : ''}">${esc(gen)}</b></div></div>`;
       if (orb) {
         const glow = `box-shadow:0 .6cqw 1.2cqw rgba(0,0,0,.55),0 0 0 .3cqw #0b0f18,0 0 3.2cqw ${COLORS[orb].light}aa;`;
         return `<div class="med" style="${pos}${glow}"><div class="med-in" style="background:${COLORS[orb].med}">${symbolSVG(orb)}</div></div>`;
@@ -938,12 +1122,13 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
     warn.hidden = !dropped;
     if (dropped) warn.textContent = `${dropped} orb${dropped === 1 ? '' : 's'} didn't fit. An element can fill at most 5 seats (never its opposite's), and only seats left free by other elements.`;
     const valLen = s => s.length > 8 ? ' xlong' : s.length > 6 ? ' long' : '';
-    // One plaque per tier: I left, II middle, III right.
-    const plaques = c.hasDamage ? tierDice(c).map((d, i) => {
+    // One plaque per tier: I left, II middle, III right. Only the tier and its damage.
+    const anyPlaque = c.hasDamage;
+    const plaques = anyPlaque ? tierDice(c).map((d, i) => {
       const t = diceText(d);
       return `<div class="plaque"><div class="pv${valLen(t)}">${d.count ? dieHTML(d.die, c.color) : ''}<span>${t}</span></div><div class="pl">${TIER_NAMES[i]}</div></div>`;
     }) : [];
-    const anyPlaque = c.hasDamage;
+    const tag = skill ? BANDS[c.band].label : SLOTS[c.deck] || (c.deck.startsWith('regalia:') ? 'Regalia' : '');
     cardEl.classList.toggle('no-plaques', !anyPlaque);
     const artStyle = src
       ? `background-image:url('${src}');background-position:${c.artX}% ${c.artY}%`
@@ -953,13 +1138,41 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
       <div class="oval"><div class="oval-art" style="${artStyle}">${src ? '' : `<span class="art-sym">${COLORS[c.color] ? symbolSVG(c.color) : kindSVG(c.kind, '#ffffff')}</span>`}</div></div>
       ${meds}
       ${logo ? `<div class="setlogo" style="background-image:url('${logo}')"></div>` : ''}      <div class="parch">
-        <div class="phead"><span class="cname">${esc(c.name) || 'Untitled'}</span><span class="ctype"><i></i>${kindSVG(c.kind, '#6e4f22')}<i></i></span></div>
+        <div class="phead"><span class="cname">${esc(c.name) || 'Untitled'}</span><span class="ctype"><i></i>${kindSVG(c.kind, '#6e4f22')}${tag ? `<span class="tag">${esc(tag)}</span>` : ''}<i></i></span></div>
         <div class="rules-area">${richText(c.rules, c.color)}</div>
         <div class="divider"><i></i></div>
         <div class="flavor-area">${richText(c.flavor, c.color)}</div>
       </div>
       ${anyPlaque ? `<div class="plaques">${plaques.map(p => p || '<div></div>').join('')}</div>` : ''}
       ${c.artist ? `<div class="foot">Illus. ${esc(c.artist)}</div>` : ''}`;
+    fit();
+  }
+  // The horizontal card: Used from grid, then name + rules + the three tier plaques, then Affects grid.
+  function renderWide(c) {
+    $('#costWarn').hidden = true;
+    cardEl.classList.remove('no-plaques');
+    const side = (cls, label, cells, who, flip) => `<div class="wside ${cls} ${who}" title="${label}: the ${who === 'heroes' ? "heroes'" : "villain's"} side">
+      <b class="wlab">${label}</b>
+      <div class="wgrid">${arenaOrder(flip).map(n => `<i${cells.includes(n) ? ' class="on"' : ''}></i>`).join('')}</div>
+      <div class="wends"><span>${flip ? 'Front' : 'Back'}</span><span>${flip ? 'Back' : 'Front'}</span></div></div>`;
+    const valLen = s => s.length > 6 ? ' xlong' : s.length > 4 ? ' long' : '';
+    const plaques = c.hasDamage ? `<div class="wplaques">${tierDice(c).map((d, i) => {
+      const t = diceText(d);
+      // The text already names the die ("3d10"), so the horizontal card shows no die icon: the value gets the whole plaque.
+      return `<div class="plaque"><div class="pv${valLen(t)}"><span>${t}</span></div><div class="pl">${TIER_NAMES[i]}</div></div>`;
+    }).join('')}</div>` : '';
+    const tag = isSkill(c) ? BANDS[c.band].label : '';
+    cardEl.innerHTML = `<div class="wbody">
+      ${side('from', 'Used from', c.usedFrom, c.usedFromSide, false)}
+      <div class="wmid">
+        <div class="wparch">
+          <div class="phead"><span class="cname">${esc(c.name) || 'Untitled'}</span><span class="ctype"><i></i>${kindSVG(c.kind, '#6e4f22')}${tag ? `<span class="tag">${esc(tag)}</span>` : ''}<i></i></span></div>
+          <div class="rules-area">${richText(c.rules, c.color)}</div>
+        </div>
+        ${plaques}
+      </div>
+      ${side('hit', 'Affects', c.affects, c.affectsSide, affectsFlipped(c))}
+    </div>`;
     fit();
   }
   // Long text shrinks only a little (to `min`) so it stays readable; past that the editor warns instead. Returns true when it still overflows.
@@ -982,13 +1195,23 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
     $('#swatches').innerHTML = SWATCH_ORDER.map(k => `<button type="button" class="sw" role="radio" data-c="${k}" style="--sf:${pal(k).sw}" aria-checked="false">${elementPip(k)}<span>${pal(k).name}</span></button>`).join('');
     $('#pickKind').innerHTML = Object.entries(KINDS).map(([k, v]) => `<button type="button" class="kp" role="radio" data-k="${k}" aria-checked="false">${kindSVG(k, 'currentColor')}<span>${v.label}</span></button>`).join('');
     $('#fDmgT').innerHTML = DMG_TYPES.map(t => `<option value="${t}">${t ? cap(t) : 'No type (shows "Damage")'}</option>`).join('');
-    // The casting cost only lights medallions, so it has no generic 1 or X buttons.
+    $$('#arenas .arena').forEach(a => drawArenaGrid(a, false));
+    $('#pickBand').innerHTML = Object.entries(BANDS).map(([k, v]) => `<button type="button" class="kp" role="radio" data-b="${k}" aria-checked="false"><span>${v.label}</span></button>`).join('');
+    // Crafting and upgrade costs can have generic pips (paid with any element), so those bars get a 1 button.
     $$('.pipbar').forEach(bar => {
+      const generic = bar.hasAttribute('data-generic') ? `<button type="button" class="pb" data-add="1" title="Generic (any element)" aria-label="Add one generic resource"><span class="pip"><span>1</span></span></button>` : '';
       bar.innerHTML = ORDER.map(k => `<button type="button" class="pb" data-add="${k}" title="${COLORS[k].name} (${k})" aria-label="Add ${COLORS[k].name.toLowerCase()} symbol">${pipHTML(k)}</button>`).join('') +
-        `<button type="button" class="linkbtn" data-clear>Clear</button>`;
+        generic + `<button type="button" class="linkbtn" data-clear>Clear</button>`;
     });
     $('#fDeck').innerHTML = `<option value="">No deck</option>` + DECK_GROUPS.map(([g, pre, names]) =>
       `<optgroup label="${g}">${names.map(n => `<option value="${pre}:${n.toLowerCase()}">${esc(deckLabel(`${pre}:${n.toLowerCase()}`))}</option>`).join('')}</optgroup>`).join('');
+  }
+  // The editor's grid buttons, back→front left to right, or front→back when flipped (an Affects grid on the other side).
+  function drawArenaGrid(a, flip) {
+    a.dataset.flip = flip ? '1' : '';
+    a.querySelector('.arena-grid').innerHTML = arenaOrder(flip).map(n =>
+      `<button type="button" class="ac" data-n="${n}" aria-pressed="false" aria-label="${ARENA_LINES[Math.floor(n / 3)]} line, lane ${n % 3 + 1}"></button>`).join('');
+    a.querySelector('.arena-ends').innerHTML = flip ? '<span>Front</span><span>Back</span>' : '<span>Back</span><span>Front</span>';
   }
   function renderDiePickers() {
     const c = state.card;
@@ -1001,6 +1224,10 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
 
   function loadIntoForm() {
     const c = state.card;
+    // A card from a deck that is no longer listed keeps it: the picker gets a one-off option for it.
+    const sel = $('#fDeck');
+    sel.querySelector('option[data-old]')?.remove();
+    if (c.deck && !(c.deck in DECKS)) sel.insertAdjacentHTML('beforeend', `<option data-old value="${esc(c.deck)}">${esc(c.deck)} (not a current deck)</option>`);
     $$('[data-f]').forEach(el => {
       if (el.classList.contains('diepick')) return;
       const v = getPath(c, el.dataset.f);
@@ -1008,7 +1235,15 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
       if (document.activeElement !== el || el.value !== String(v)) el.value = v ?? '';
     });
     $$('.sw').forEach(b => b.setAttribute('aria-checked', String(b.dataset.c === c.color)));
-    $$('.kp').forEach(b => b.setAttribute('aria-checked', String(b.dataset.k === c.kind)));
+    $$('#pickKind .kp').forEach(b => b.setAttribute('aria-checked', String(b.dataset.k === c.kind)));
+    $$('#pickBand .kp').forEach(b => b.setAttribute('aria-checked', String(b.dataset.b === c.band)));
+    $$('#arenas .arena').forEach(a => {
+      const flip = a.dataset.g === 'affects' && affectsFlipped(c);
+      if (!!a.dataset.flip !== flip) drawArenaGrid(a, flip);
+      a.dataset.side = c[a.dataset.s];
+      a.querySelectorAll('.ac').forEach(b => b.setAttribute('aria-pressed', String(c[a.dataset.g].includes(+b.dataset.n))));
+      a.querySelectorAll('[data-side]').forEach(b => b.setAttribute('aria-checked', String(c[a.dataset.s] === b.dataset.side)));
+    });
     renderDiePickers();
     $('#btnArtClear').hidden = !(c.artId || c.artData);
     $('#btnLogoClear').hidden = !(c.logoId || c.logoData);
@@ -1028,6 +1263,24 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
     $('#dmgFields').hidden = !c.hasDamage;
     $('#dmgOffHint').hidden = c.hasDamage;
     $('.roller').hidden = !c.hasDamage;
+    const skill = isSkill(c);
+    $('#skillGroup').hidden = !skill;
+    // Horizontal cards (skills, villain cards) have no art, flavor or logo.
+    const wide = hasArena(c);
+    $('#arenaGroup').hidden = !wide;
+    $('#artGroup').hidden = $('#logoGroup').hidden = $('#flavorField').hidden = wide;
+    if (wide) $('#flavorWarn').hidden = true;
+    // Skills have no cost of their own: every upgrade costs 1 of the class's element or 2 of the race's (GDD 7.5).
+    $('#costFields').hidden = skill;
+    $('#nameTitle').textContent = skill ? 'Name' : 'Name and cost';
+    $('#costLabel').textContent = isCrafted(c) ? 'Crafting cost' : 'Cost';
+    $('#dmgOffHint').textContent = 'Armor, buffs and other cards without damage show only their rules and flavor text here.';
+    if (skill) {
+      // How many of the class's 7 skills are made, per band (3 basic, 2 semi-ultimate, 2 ultimate).
+      const mine = state.deck.filter(d => d.deck === c.deck && d.id !== c.id).concat(c);
+      $('#skillCount').textContent = Object.entries(BANDS).map(([k, b]) => `${mine.filter(d => d.band === k).length}/${b.per} ${b.label.toLowerCase()}`).join(' · ');
+    }
+    updateLv();
     // The folded logo section says what it holds.
     const extras = [(c.logoId || c.logoData) && 'logo', c.artist.trim() && 'credit'].filter(Boolean);
     $('#logoSum').textContent = extras.length ? extras.join(', ') + ' set' : 'optional';
@@ -1051,6 +1304,7 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
 
   function deckSub(c) {
     const what = c.hasDamage ? tierDice(c).map(d => diceText(d)).join(' / ') + (c.dmg.type ? ' ' + c.dmg.type : '') : (KINDS[c.kind] || KINDS.spell).label;
+    if (isSkill(c)) return `${deckLabel(c.deck)} · ${BANDS[c.band].label} · ${what}`;
     return `${deckLabel(c.deck)} · ${what}`;
   }
   // Every deck is listed, empty ones too, so you can pick a deck and start adding cards to it.
@@ -1091,7 +1345,7 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
     $('#deckNote').innerHTML = (mode === 'db'
       ? 'The cards and their art are saved with this page.'
       : 'The cards are saved on this device only.') +
-      ' Export all makes one JSON file with every card, the 24 tiles and their art; with a deck picked, Export deck saves just that deck.' +
+      ' Export all makes one JSON file with every card, the 54 arena tiles and their art; with a deck picked, Export deck saves just that deck.' +
       ' Merge adds a file\'s cards here: new cards are added, and when a card is in both, the newer edit wins.' +
       ' <kbd>Ctrl</kbd>+<kbd>S</kbd> adds the card or saves at once.';
   }
@@ -1101,11 +1355,11 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
   // localStorage is the fallback, and a deck saved there by an older version moves over on first load.
   const IDB = (() => {
     let opened;
-    // Version 2 added the tiles store next to the cards store.
+    // Version 2 added the tiles store next to the cards store; version 3 the meta store, which keeps the backup file's link.
     const open = () => opened ||= new Promise((res, rej) => {
-      const r = indexedDB.open('spellcard-forge', 2);
+      const r = indexedDB.open('spellcard-forge', 3);
       r.onupgradeneeded = () => {
-        for (const name of ['cards', 'tiles'])
+        for (const name of ['cards', 'tiles', 'meta'])
           if (!r.result.objectStoreNames.contains(name)) r.result.createObjectStore(name, { keyPath: 'id' });
       };
       r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
@@ -1116,6 +1370,8 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
     }));
     return {
       all: (store = 'cards') => run(store, false, s => s.getAll()),
+      get: (id, store) => run(store, false, s => s.get(id)),
+      clear: store => run(store, true, s => s.clear()),
       put: (c, store = 'cards') => run(store, true, s => s.put(c)),
       del: (id, store = 'cards') => run(store, true, s => s.delete(id))
     };
@@ -1141,8 +1397,8 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
   }
   const storeFail = () => toast('This browser would not store the deck. Export it to keep a copy.');
   function writeLS() { try { localStorage.setItem(LS_KEY, JSON.stringify(state.deck)); } catch { storeFail(); } }
-  const storeCard = c => useIdb ? IDB.put(c).catch(storeFail) : writeLS();
-  const unstoreCard = id => useIdb ? IDB.del(id).catch(storeFail) : writeLS();
+  const storeCard = c => { scheduleBackup(); return useIdb ? IDB.put(c).catch(storeFail) : writeLS(); };
+  const unstoreCard = id => { scheduleBackup(); return useIdb ? IDB.del(id).catch(storeFail) : writeLS(); };
   const sortDeck = () => state.deck.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
 
   let chain = Promise.resolve();
@@ -1335,6 +1591,19 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
     if (one && !pool.length) { toast(`${deckLabel(scope)} has no cards yet, so there is nothing to export.`); return; }
     const btns = $$('.js-export');
     btns.forEach(b => { b.dataset.label = b.textContent; b.disabled = true; b.textContent = 'Packing art…'; });
+    const { cards, tiles, missing } = await packDeck(scope);
+    btns.forEach(b => { b.disabled = false; b.textContent = b.dataset.label; });
+    // Exports are milestone saves, so the file name carries the date (the browser adds (1), (2) for more on one day).
+    // The linked backup file keeps its own name and is always the latest copy.
+    const now = new Date(), day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const ok = one
+      ? await saveFile(`deck-${slug(scope || 'no deck')}-${day}.json`, JSON.stringify({ app: 'spellcard-forge', version: 2, deck: scope, cards }, null, 2))
+      : await saveFile(`spellcard-deck-${day}.json`, JSON.stringify({ app: 'spellcard-forge', version: 2, cards, tiles }, null, 2));
+    if (ok && missing) toast(`Saved the deck, but ${missing} image${missing === 1 ? '' : 's'} could not be read and ${missing === 1 ? 'was' : 'were'} left out.`);
+  }
+  // The cards (and, for 'all', the tiles) with every image inline, as an export or the backup file holds them.
+  async function packDeck(scope = 'all') {
+    const one = scope !== 'all', pool = one ? state.deck.filter(c => c.deck === scope) : state.deck;
     let missing = 0;
     const cards = [], logos = {}, tiles = [];
     for (const t of one ? [] : state.tiles) {
@@ -1357,11 +1626,107 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
       }
       cards.push(out);
     }
-    btns.forEach(b => { b.disabled = false; b.textContent = b.dataset.label; });
-    const ok = one
-      ? await saveFile(`deck-${slug(scope || 'no deck')}.json`, JSON.stringify({ app: 'spellcard-forge', version: 2, deck: scope, cards }, null, 2))
-      : await saveFile('spellcard-deck.json', JSON.stringify({ app: 'spellcard-forge', version: 2, cards, tiles }, null, 2));
-    if (ok && missing) toast(`Saved the deck, but ${missing} image${missing === 1 ? '' : 's'} could not be read and ${missing === 1 ? 'was' : 'were'} left out.`);
+    return { cards, tiles, missing };
+  }
+
+  // ---------- backup file ----------
+  // Chrome and Edge on a computer can keep a file up to date, for example decks/spellcard-deck.json next to index.html.
+  // Link it once: what the file already holds is merged in, then every change to the cards or tiles is written to it a
+  // moment later, in the same format as Export all (art included), so Merge can bring it back. The link is kept in this
+  // browser; after the browser restarts it asks once for permission again (Reconnect backup).
+  const canBackup = () => typeof window.showSaveFilePicker === 'function' && !!window.indexedDB;
+  const backup = { handle: null, s: 'off', timer: 0, chain: Promise.resolve(), at: 0, pending: false, error: '' };
+  function renderBackup() {
+    const row = $('#backupRow');
+    if (!canBackup() || mode === 'db' || !useIdb) { row.hidden = true; return; }
+    row.hidden = false; row.dataset.s = backup.s;
+    const name = backup.handle ? backup.handle.name : '';
+    const time = backup.at ? new Date(backup.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+    $('#btnBackup').textContent = { off: 'Backup file…', ready: 'Change file…', needs: 'Reconnect backup', error: 'Try again' }[backup.s];
+    $('#backupNote').textContent = {
+      off: 'Keep a copy of the cards and tiles in a file that updates itself.',
+      ready: backup.pending ? `${name}: saving…` : `${name}: ${time ? 'saved at ' + time : 'up to date'}.`,
+      needs: `${name}: click Reconnect to keep it up to date${backup.pending ? ' (it has unsaved changes)' : ''}.`,
+      error: `${name} could not be written${backup.error ? ': ' + backup.error : ''}.`
+    }[backup.s];
+    $('#btnUnlink').hidden = backup.s === 'off';
+  }
+  function scheduleBackup() {
+    if (!backup.handle) return;
+    backup.pending = true;
+    clearTimeout(backup.timer);
+    if (backup.s === 'ready') backup.timer = setTimeout(writeBackup, 1200);
+    renderBackup();
+  }
+  function writeBackup() {
+    clearTimeout(backup.timer); backup.timer = 0;
+    if (!backup.handle) return backup.chain;
+    backup.chain = backup.chain.then(async () => {
+      try {
+        if (await backup.handle.queryPermission({ mode: 'readwrite' }) !== 'granted') { backup.s = 'needs'; return; }
+        backup.pending = false;
+        const { cards, tiles } = await packDeck('all');
+        const w = await backup.handle.createWritable();
+        await w.write(JSON.stringify({ app: 'spellcard-forge', version: 2, cards, tiles }, null, 2));
+        await w.close();
+        backup.s = 'ready'; backup.at = Date.now(); backup.error = '';
+      } catch (e) {
+        backup.pending = true;
+        backup.s = e && e.name === 'NotAllowedError' ? 'needs' : 'error';
+        backup.error = e && e.message ? e.message : '';
+      }
+    }).finally(renderBackup);
+    return backup.chain;
+  }
+  async function linkBackup() {
+    let handle;
+    try {
+      handle = await window.showSaveFilePicker({ suggestedName: 'spellcard-deck.json', id: 'spellcard-backup',
+        types: [{ description: 'Spellcard Forge deck', accept: { 'application/json': ['.json'] } }] });
+    } catch (e) { if (!e || e.name !== 'AbortError') toast('The backup file could not be opened.'); return; }
+    // A file that already holds a deck is merged in first, so linking never loses cards that are only in the file.
+    try { const f = await handle.getFile(); if (f.size) await importDeck(f); } catch {}
+    backup.handle = handle; backup.s = 'ready';
+    await IDB.put({ id: 'backup', handle }, 'meta').catch(() => {});
+    await writeBackup();
+    if (backup.s === 'ready') toast(`Linked ${handle.name}. It now updates whenever a card or tile changes.`);
+  }
+  async function reconnectBackup() {
+    try {
+      if (await backup.handle.requestPermission({ mode: 'readwrite' }) !== 'granted') return;
+      backup.s = 'ready';
+      if (backup.pending) await writeBackup(); else renderBackup();
+    } catch { toast('The browser did not allow writing to the backup file.'); }
+  }
+  async function unlinkBackup() {
+    clearTimeout(backup.timer);
+    const name = backup.handle && backup.handle.name;
+    backup.handle = null; backup.s = 'off'; backup.pending = false; backup.at = 0;
+    await IDB.del('backup', 'meta').catch(() => {});
+    renderBackup();
+    toast(`Unlinked ${name}. The file keeps what it has; it just stops updating.`);
+  }
+  async function loadBackupLink() {
+    if (!canBackup() || !useIdb) { renderBackup(); return; }
+    try {
+      const rec = await IDB.get('backup', 'meta');
+      if (rec && rec.handle) {
+        backup.handle = rec.handle;
+        backup.s = await rec.handle.queryPermission({ mode: 'readwrite' }) === 'granted' ? 'ready' : 'needs';
+      }
+    } catch {}
+    renderBackup();
+  }
+  function bindBackup() {
+    $('#btnBackup').addEventListener('click', () => {
+      if (readOnly) return;
+      if (backup.s === 'needs') reconnectBackup();
+      else if (backup.s === 'error') writeBackup();
+      else linkBackup();
+    });
+    $('#btnUnlink').addEventListener('click', unlinkBackup);
+    // Write what is waiting before the page goes away.
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && backup.timer) writeBackup(); });
   }
   // Only the online page stores images apart from the cards; on a device every image is inline.
   async function artExists(id) {
@@ -1468,7 +1833,7 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
     armor:      { label: 'Armor',       icon: '<path d="M12 2 20 5v6.2c0 5.1-3.4 9.1-8 10.8-4.6-1.7-8-5.7-8-10.8V5z"/>',
                   text: 'Craft one item from the face-up Armor row.' },
     training:   { label: 'Training',    icon: '<path d="M2.5 5.2c3.2-1.3 6.4-1.1 8.7.7v14.4c-2.4-1.6-5.5-1.7-8.7-.5z"/><path d="M21.5 5.2c-3.2-1.3-6.4-1.1-8.7.7v14.4c2.4-1.6 5.5-1.7 8.7-.5z"/>',
-                  text: 'Train: gain a class for 3 resources, or spend XP to level up.' },
+                  text: 'Train: upgrade a skill one tier, or swap a skill.' },
     consumable: { label: 'Consumables', icon: KINDS.item.icon,
                   text: 'Craft one item from the face-up Consumable row.' }
   };
@@ -1479,46 +1844,71 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
   const iconSVG = (body, fill = '#f3e6c4') => `<svg viewBox="0 0 24 24" fill="${fill}" aria-hidden="true">${body}</svg>`;
   const svcPip = svc => `<span class="svc-pip">${iconSVG(SERVICES[svc] ? SERVICES[svc].icon : TILE_ICONS[svc])}</span>`;
 
-  // Each element is the + resource on three tiles and the − resource on three others, never paired with itself or its opposite.
-  const RESOURCE_DEFAULTS = [
-    ['R', 'C', 'Sunlit Meadow'], ['R', 'V', 'Golden Field'], ['R', 'A', 'Holy Shrine'],
-    ['D', 'V', 'Blighted Marsh'], ['D', 'A', 'Cursed Ruins'], ['D', 'N', 'Ashen Waste'],
-    ['C', 'A', 'Still Lake'], ['C', 'N', 'Misty Valley'], ['C', 'R', 'Quiet Hills'],
-    ['V', 'N', 'Old Battlefield'], ['V', 'R', 'Volcanic Ridge'], ['V', 'D', 'Thornwaste'],
-    ['A', 'R', 'Crystal Cave'], ['A', 'D', 'Ley Line Peak'], ['A', 'C', 'Arcane Spire'],
-    ['N', 'D', 'Forest'], ['N', 'C', 'Wild Thicket'], ['N', 'V', 'Mushroom Grove']
+  // ----- arena tiles (GDD 3.2) -----
+  // Each side has a pool of 27 tiles and draws 9 of them for its grid. A tile's HP is rolled when it is drawn. Picked
+  // after a defeat, a tile gives what its kind says. The set is fixed: tiles are edited (name, art, text), not added.
+  Object.assign(TILE_ICONS, {
+    shield: '<path d="M12 2 20 5v6.2c0 5.1-3.4 9.1-8 10.8-4.6-1.7-8-5.7-8-10.8V5z"/><path d="M10.9 6.2h2.2v4.1h3.6v2.2h-3.6v5.6h-2.2v-5.6H7.3v-2.2h3.6z" fill="#0b0f18" opacity=".55"/>',
+    crown: '<path d="M3 17.2 2 6.8l5.4 4.4L12 3.6l4.6 7.6L22 6.8l-1 10.4z"/><path d="M3.2 18.8h17.6v2.6H3.2z"/>',
+    wild: '<path d="M12 2.2l2.5 7.3 7.3 2.5-7.3 2.5-2.5 7.3-2.5-7.3-7.3-2.5 7.3-2.5z"/>',
+    lackey: KINDS.lackey.icon
+  });
+  const SIDE_LABEL = { heroes: "Heroes'", villain: "Villain's" };
+  const SIDE_EMBLEM = { heroes: 'shield', villain: 'lair' };
+  // hp: the dice rolled when the tile is drawn (data/arena/rules.json). gives: the default rules text.
+  const TILE_KINDS = {
+    resource:    { label: 'Resource',     plural: 'Resources',    hp: '2d8', gives: t => `Picked after a defeat: 1 {${t.element}}.`, tag: t => COLORS[t.element].name },
+    wildcard:    { label: 'Wildcard',     plural: 'Wildcards',    hp: '2d8', gives: () => 'Picked after a defeat: 1 resource of any element.', tag: () => 'Any' },
+    village:     { label: 'Village',      plural: 'Villages',     hp: '3d8', gives: t => `Picked after a defeat: ${VILLAGE_GIVES[t.service]} *Items come later.*`, tag: t => SERVICES[t.service].label },
+    city:        { label: 'City',         plural: 'City',         hp: '4d8', gives: () => 'Picked after a defeat: any item card. *Items come later.*', tag: () => 'Items' },
+    lackeyLair:  { label: 'Lackey lair',  plural: 'Lackey lairs', hp: '3d8', gives: () => 'Picked after a defeat: a random lackey joins the next fight.', tag: () => 'Lackey' },
+    villainLair: { label: 'Villain lair', plural: 'Villain lair', hp: '4d8', gives: () => 'Picked after a defeat: the lackey of your choice joins the next fight.', tag: () => 'Your pick' }
+  };
+  const VILLAGE_GIVES = { weapon: 'a weapon.', armor: 'a piece of armor.', training: 'training.', consumable: 'a consumable.' };
+  // Placeholder names, three resource tiles per element on each side. Rename them in the editor.
+  const RESOURCE_NAMES = {
+    heroes: { R: ['Sunlit Meadow', 'Golden Field', 'Holy Shrine'], D: ['Blighted Marsh', 'Cursed Ruins', 'Ashen Waste'],
+              C: ['Still Lake', 'Misty Valley', 'Quiet Hills'], V: ['Old Battlefield', 'Volcanic Ridge', 'Thornwaste'],
+              A: ['Crystal Cave', 'Ley Line Peak', 'Arcane Spire'], N: ['Forest', 'Wild Thicket', 'Mushroom Grove'] },
+    villain: { R: ['Defiled Chapel', 'Tarnished Reliquary', 'Stolen Sunstone'], D: ['Brimstone Pit', 'Bone Altar', 'Hellmouth Rift'],
+               C: ['Silent Crypt', 'Frozen Mere', 'Hollow Cloister'], V: ['Blood Pit', 'War Camp', 'Skull Rampart'],
+               A: ['Forbidden Library', 'Ritual Circle', 'Shattered Obelisk'], N: ['Rotting Grove', 'Fungal Hollow', 'Strangling Vines'] }
+  };
+  const TILE_ORDER = ['R', 'D', 'C', 'V', 'A', 'N'];
+  const TILE_BASE = { v: 2, element: '', service: '', rules: '', flavor: '', artId: null, artData: null, artX: 50, artY: 50, updatedAt: 0 };
+  const sideTiles = (side, extra) => [
+    ...TILE_ORDER.flatMap(e => RESOURCE_NAMES[side][e].map((name, i) =>
+      ({ ...TILE_BASE, id: `${side[0]}-res-${e.toLowerCase()}${i + 1}`, side, kind: 'resource', element: e, name }))),
+    ...(side === 'heroes' ? ['Crossroads', 'Wishing Well', 'Wayshrine', 'Standing Stones'] : ['Plunder Hoard', 'Soul Well', 'Black Market', 'Chaos Nexus'])
+      .map((name, i) => ({ ...TILE_BASE, id: `${side[0]}-wild-${i + 1}`, side, kind: 'wildcard', name })),
+    ...extra
   ];
-  const TILE_BASE = { v: 1, plus: '', minus: '', service: '', hpBase: 0, hpPerHero: 0, rules: '', flavor: '', artId: null, artData: null, artX: 50, artY: 50, updatedAt: 0 };
   const TILE_DEFAULTS = [
-    { ...TILE_BASE, id: 'tile-city', kind: 'city', name: 'Highcrown City', hpBase: 12, hpPerHero: 3,
-      rules: 'Offers all four services. Can\'t be damaged while any village stands. Any number of heroes can stand here.' },
-    { ...TILE_BASE, id: 'tile-lair', kind: 'lair', name: 'Villain\'s Lair',
-      rules: 'Lackeys rise here. Assault the villain here once no lackey stands on it.' },
-    ...[['weapon', 'Anvil Hollow'], ['armor', 'Shieldwall'], ['training', 'Sage\'s Rest'], ['consumable', 'Herbmarket']].map(([svc, name]) =>
-      ({ ...TILE_BASE, id: 'tile-village-' + svc, kind: 'village', service: svc, name, hpBase: 8, hpPerHero: 2, rules: SERVICES[svc].text })),
-    ...RESOURCE_DEFAULTS.map(([plus, minus, name], i) =>
-      ({ ...TILE_BASE, id: 'tile-res-' + String(i + 1).padStart(2, '0'), kind: 'resource', plus, minus, name }))
+    ...sideTiles('heroes', [
+      ...[['weapon', 'Anvil Hollow'], ['armor', 'Shieldwall'], ['training', 'Sage\'s Rest'], ['consumable', 'Herbmarket']].map(([service, name]) =>
+        ({ ...TILE_BASE, id: 'h-village-' + service, side: 'heroes', kind: 'village', service, name })),
+      { ...TILE_BASE, id: 'h-city', side: 'heroes', kind: 'city', name: 'Highcrown City' }
+    ]),
+    ...sideTiles('villain', [
+      ...['Goblin Warren', 'Grave Pit', 'Spawning Pool', 'Bone Kennels'].map((name, i) =>
+        ({ ...TILE_BASE, id: `v-lackeylair-${i + 1}`, side: 'villain', kind: 'lackeyLair', name })),
+      { ...TILE_BASE, id: 'v-villainlair', side: 'villain', kind: 'villainLair', name: 'Villain\'s Lair' }
+    ])
   ];
   const TILE_BY_ID = Object.fromEntries(TILE_DEFAULTS.map(t => [t.id, t]));
-  const TILE_KIND_LABEL = { resource: 'resource tile', village: 'village', city: 'city', lair: 'villain lair' };
   const TILE_LS_KEY = 'spellcard-forge.tiles.v1';
   const tileEl = $('#tile');
   state.tiles = TILE_DEFAULTS.map(clone);
   state.tile = clone(TILE_DEFAULTS[0]);
+  state.tileSide = 'heroes';
+  state.tileView = 'one';
 
-  // Fills in anything a stored or merged tile is missing; its id fixes its kind and service.
+  // Fills in anything a stored or merged tile is missing; its id fixes its side, kind, element and service.
   function normTile(o) {
     o = o && typeof o === 'object' ? o : {};
     const d = TILE_BY_ID[o.id] || TILE_DEFAULTS[0];
-    const t = { ...d, ...o, id: d.id, kind: d.kind, service: d.service };
+    const t = { ...d, ...o, id: d.id, side: d.side, kind: d.kind, element: d.element, service: d.service, v: 2 };
     for (const k of ['name', 'rules', 'flavor']) t[k] = String(t[k] ?? '');
-    if (t.kind === 'resource') {
-      if (!COLORS[t.plus]) t.plus = d.plus;
-      if (!COLORS[t.minus] || t.minus === t.plus) t.minus = d.minus !== t.plus ? d.minus : ORDER.find(k => k !== t.plus);
-    } else { t.plus = ''; t.minus = ''; }
-    const settlement = t.kind === 'village' || t.kind === 'city';
-    t.hpBase = settlement ? clamp(t.hpBase, 1, 99, d.hpBase) : 0;
-    t.hpPerHero = settlement ? clamp(t.hpPerHero, 0, 20, d.hpPerHero) : 0;
     t.artX = clamp(t.artX, 0, 100, 50); t.artY = clamp(t.artY, 0, 100, 50);
     t.artId = typeof t.artId === 'string' && /^[0-9a-f]{32}$/.test(t.artId) ? t.artId : null;
     t.artData = typeof t.artData === 'string' && t.artData.startsWith('data:image/') ? t.artData : null;
@@ -1526,48 +1916,80 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
     return t;
   }
   const isDefault = t => !t.updatedAt;
-  const hpText = t => `${t.hpBase}${t.hpPerHero ? ` + ${t.hpPerHero}/hero` : ''}`;
+  const tileIcon = t => t.kind === 'village' ? SERVICES[t.service].icon : TILE_ICONS[{ city: 'city', lackeyLair: 'lackey', villainLair: 'crown', wildcard: 'wild' }[t.kind]];
+  // Six element pips around a star: a wildcard gives any element.
+  const wildSVG = () => `<svg viewBox="0 0 24 24" aria-hidden="true">${TILE_ORDER.map((k, i) => {
+      const a = (i / 6) * Math.PI * 2 - Math.PI / 2;
+      return `<circle cx="${(12 + 8.2 * Math.cos(a)).toFixed(2)}" cy="${(12 + 8.2 * Math.sin(a)).toFixed(2)}" r="2.3" fill="${COLORS[k].mid}" stroke="#f3e6c4" stroke-width=".5"/>`;
+    }).join('')}<g transform="translate(6.6 6.6) scale(.45)" fill="#f3e6c4">${TILE_ICONS.wild}</g></svg>`;
+  const tileText = t => t.rules.trim() ? t.rules : TILE_KINDS[t.kind].gives(t);
+  const tileLabel = t => `${t.name || 'Untitled'}: ${SIDE_LABEL[t.side].toLowerCase()} ${TILE_KINDS[t.kind].label.toLowerCase()} tile, HP ${TILE_KINDS[t.kind].hp}`;
 
-  function renderTile() {
-    const t = state.tile, src = artSrc(t);
-    const kind = t.kind;
-    const bg = kind === 'resource' ? frameBackground([t.plus])
-      : kind === 'lair' ? 'radial-gradient(ellipse 85% 62% at 50% 30%,#5a1414 0%,#140404 100%)' : FRAME_NAVY;
-    tileEl.style.background = `var(--noise),${bg}`;
-    const p = kind === 'resource' ? pal(t.plus) : pal('');
-    const sym = kind === 'resource' ? symbolSVG(t.plus) : iconSVG(SERVICES[t.service] ? SERVICES[t.service].icon : TILE_ICONS[kind], '#ffffff');
+  // The tile's markup, used for the big preview and for every tile of the pool view.
+  function tileHTML(t) {
+    const src = artSrc(t), k = TILE_KINDS[t.kind];
+    const villain = t.side === 'villain';
+    const p = t.kind === 'resource' ? pal(t.element) : villain ? { light: '#a8414a', mid: '#4a1218', dark: '#14050a' } : { light: '#5a86c0', mid: '#1c3358', dark: '#08101e' };
+    const sym = t.kind === 'resource' ? symbolSVG(t.element) : t.kind === 'wildcard' ? wildSVG() : iconSVG(tileIcon(t), '#ffffff');
     const artStyle = src
       ? `background-image:url('${src}');background-position:${t.artX}% ${t.artY}%`
       : `background:radial-gradient(circle at 50% 42%,${p.light} 0%,${p.mid} 50%,${p.dark} 100%)`;
     const med = (cls, inner, bgIn) => `<div class="tmed ${cls}"><div class="med-in"${bgIn ? ` style="background:${bgIn}"` : ''}>${inner}</div></div>`;
-    const text = (t.rules.trim() ? richText(t.rules, '') : '') + (t.flavor.trim() ? `<div class="tflav">${richText(t.flavor, '')}</div>` : '');
-    let left, mid, right;
-    if (kind === 'resource') {
-      left = `<div class="tside">${med('', symbolSVG(t.plus), COLORS[t.plus].med)}<span class="tlab">+ 4–6</span></div>`;
-      right = `<div class="tside">${med('minus', symbolSVG(t.minus), COLORS[t.minus].med)}<span class="tlab">− 1–3</span></div>`;
-      mid = `<div class="tbox">${text || `<p>Harvest: roll a d6. 4–6 gives ${pipHTML(t.plus)}, 1–3 gives ${pipHTML(t.minus)}.</p>`}</div>`;
-    } else if (kind === 'lair') {
-      left = `<div class="tside">${med('lair', iconSVG(TILE_ICONS.lair))}<span class="tlab">Lair</span></div>`;
-      right = `<div class="tside">${med('lair', kindSVG('lackey', '#f3e6c4'))}<span class="tlab">Lackeys</span></div>`;
-      mid = `<div class="tbox">${text}</div>`;
-    } else {
-      const icon = kind === 'city' ? TILE_ICONS.city : SERVICES[t.service].icon;
-      left = `<div class="tside">${med('svc', iconSVG(icon))}<span class="tlab">${kind === 'city' ? 'City' : esc(SERVICES[t.service].label)}</span></div>`;
-      right = `<div class="tside"><div class="thp"><div class="thp-in"><b>${t.hpBase}</b><small>${t.hpPerHero ? `+${t.hpPerHero}/HERO` : 'HP'}</small></div></div><span class="tlab">HP</span></div>`;
-      const svcs = kind === 'city' ? `<div class="tsvcs">${Object.keys(SERVICES).map(svcPip).join('')}</div>` : '';
-      mid = `<div class="tbox">${svcs}${text}</div>`;
-    }
-    tileEl.innerHTML = `
+    const gives = t.kind === 'resource' ? med('', symbolSVG(t.element), COLORS[t.element].med)
+      : t.kind === 'wildcard' ? med('wild', wildSVG())
+      : med(villain ? 'lair' : 'svc', iconSVG(tileIcon(t)));
+    const text = richText(tileText(t), '') + (t.flavor.trim() ? `<div class="tflav">${richText(t.flavor, '')}</div>` : '');
+    return `
       <svg class="filigree" viewBox="0 0 100 100" aria-hidden="true">
         <defs><linearGradient id="tgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc94"/><stop offset=".45" stop-color="#a67c35"/><stop offset="1" stop-color="#e6c46f"/></linearGradient></defs>
         <rect x="1.8" y="1.8" width="96.4" height="96.4" rx="2.6" fill="none" stroke="#7d5a22" stroke-width=".6"/>
         <rect x="2.9" y="2.9" width="94.2" height="94.2" rx="2" fill="none" stroke="url(#tgold)" stroke-width=".35"/>
         ${[[2.9, 2.9], [97.1, 2.9], [2.9, 97.1], [97.1, 97.1]].map(([x, y]) => `<rect x="${x - 1.3}" y="${y - 1.3}" width="2.6" height="2.6" transform="rotate(45 ${x} ${y})" fill="url(#tgold)"/>`).join('')}
       </svg>
+      <div class="tile-badge" title="${SIDE_LABEL[t.side]} tile">${iconSVG(TILE_ICONS[SIDE_EMBLEM[t.side]], '#fff8e6')}</div>
       <div class="tile-art" style="${artStyle}">${src ? '' : `<span class="tsym">${sym}</span>`}</div>
       <div class="tile-name"><span>${esc(t.name) || 'Untitled'}</span></div>
-      <div class="tile-base">${left}${mid}${right}</div>`;
+      <div class="tile-base">
+        <div class="tside">${gives}<span class="tlab">${esc(k.tag(t))}</span></div>
+        <div class="tbox">${text}</div>
+        <div class="tside"><div class="thp"><div class="thp-in"><b>${k.hp}</b><small>HP</small></div></div><span class="tlab">Rolled</span></div>
+      </div>`;
+  }
+  const tileBackground = t => t.side === 'villain'
+    ? 'radial-gradient(ellipse 85% 62% at 50% 30%,#6a1c24 0%,#3a0d14 52%,#160407 100%)'
+    : 'radial-gradient(ellipse 85% 62% at 50% 30%,#2a4a78 0%,#14243f 52%,#081020 100%)';
+
+  function renderTile() {
+    const t = state.tile;
+    tileEl.className = 'tile ' + t.side;
+    tileEl.style.background = `var(--noise),${tileBackground(t)}`;
+    tileEl.setAttribute('aria-label', tileLabel(t));
+    tileEl.innerHTML = tileHTML(t);
     fitTile();
+    if (state.tileView === 'pool') renderPool();
+  }
+  // Every tile of the side being looked at, as small tiles; picking one opens it in the editor.
+  function renderPool() {
+    const side = state.tileSide;
+    const list = state.tiles.map(x => x.id === state.tile.id ? state.tile : x).filter(x => x.side === side);
+    const groups = Object.keys(TILE_KINDS).map(k => [TILE_KINDS[k].plural, list.filter(x => x.kind === k)]).filter(([, l]) => l.length);
+    $('#tPool').innerHTML = groups.map(([title, l]) => `<h3 class="pool-group">${title} · ${l.length}</h3>` + l.map(x =>
+      `<button type="button" class="pt" data-tile="${x.id}" aria-current="${x.id === state.tile.id}" aria-label="${esc(tileLabel(x))}">
+        <div class="tile-wrap"><div class="tile ${x.side}" style="background:var(--noise),${tileBackground(x)}">${tileHTML(x)}</div></div></button>`).join('')).join('');
+  }
+  function setTileView(v) {
+    state.tileView = v;
+    $$('#tView [data-view]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.view === v)));
+    $('#tStage').hidden = v === 'pool'; $('#tPool').hidden = v !== 'pool';
+    if (v === 'pool') renderPool(); else fitTile();
+    syncRoving();
+  }
+  function setTileSide(side) {
+    state.tileSide = side;
+    $$('#tSide [data-side]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.side === side)));
+    if (state.tile.side !== side) loadTile(state.tiles.find(t => t.side === side).id);
+    else { renderTileList(); if (state.tileView === 'pool') renderPool(); }
+    syncRoving();
   }
   function fitTile() {
     const tall = el => el.scrollHeight > el.clientHeight + 1, wide = el => el.scrollWidth > el.clientWidth + 1;
@@ -1580,41 +2002,36 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
   }
 
   function renderTileList() {
-    const groups = [['Settlements and lair', state.tiles.filter(t => t.kind !== 'resource')], ['Resource tiles', state.tiles.filter(t => t.kind === 'resource')]];
+    const side = state.tileSide;
+    const list = state.tiles.filter(t => t.side === side);
+    const groups = Object.keys(TILE_KINDS).map(k => [TILE_KINDS[k].plural, list.filter(t => t.kind === k)]).filter(([, l]) => l.length);
     $('#tileCount').textContent = `${state.tiles.length} tiles`;
-    $('#tileList').innerHTML = groups.map(([title, list]) => `<li class="tl-group">${title}</li>` + list.map(t => {
-      const lead = t.kind === 'resource' ? pipHTML(t.plus) : svcPip(t.kind === 'village' ? t.service : t.kind);
-      const sub = t.kind === 'resource' ? `+${COLORS[t.plus].name} / −${COLORS[t.minus].name}`
-        : t.kind === 'village' ? `${SERVICES[t.service].label} · HP ${hpText(t)}` : t.kind === 'city' ? `All services · HP ${hpText(t)}` : 'Villain lair';
-      const sf = t.kind === 'resource' ? pal(t.plus).mid : t.kind === 'lair' ? '#7a1d1d' : '#b08a4a';
+    $('#tPoolNote').textContent = `${SIDE_LABEL[side]} pool: ${list.length} tiles. Each side draws 9 at random and places them as it likes.`;
+    $('#tileList').innerHTML = groups.map(([title, l]) => `<li class="tl-group">${title}</li>` + l.map(t => {
+      const lead = t.kind === 'resource' ? pipHTML(t.element) : svcPip(t.kind === 'village' ? t.service : { city: 'city', wildcard: 'wild', lackeyLair: 'lackey', villainLair: 'crown' }[t.kind]);
+      const sub = `${TILE_KINDS[t.kind].tag(t)} · HP ${TILE_KINDS[t.kind].hp}`;
+      const sf = t.kind === 'resource' ? pal(t.element).mid : t.side === 'villain' ? '#b5574a' : '#4f7fb5';
       return `<li><button type="button" class="deck-item" data-tile="${t.id}" style="--sf:${sf}" aria-current="${t.id === state.tile.id}">
         ${lead}<span><span class="di-name">${esc(t.name) || 'Untitled'}</span><span class="di-sub">${esc(sub)}${isDefault(t) ? ' · default' : ''}</span></span>
-        <span class="di-cost">${t.kind === 'resource' ? pipHTML(t.minus) : ''}</span></button></li>`;
+        <span class="di-cost"></span></button></li>`;
     }).join('')).join('');
     $('#tileNote').textContent = (mode === 'db' ? 'Tiles are saved with this page.' : 'Tiles are saved on this device only.') +
-      ' Edits save as you type. Export puts the tiles and the cards in one file for the game simulation; Merge brings tiles in too, and the newer edit wins.';
+      ' Edits save as you type. Export puts the tiles and the cards in one file; Merge brings tiles in too, and the newer edit wins. The backup file (Cards tab) holds the tiles too.';
   }
 
-  function buildTileForm() {
-    const sw = (k, group) => `<button type="button" class="sw" role="radio" data-${group}="${k}" style="--sf:${pal(k).sw}" aria-checked="false">${pipHTML(k)}<span>${COLORS[k].name}</span></button>`;
-    $('#tPlus').innerHTML = ORDER.map(k => sw(k, 'plus')).join('');
-    $('#tMinus').innerHTML = ORDER.map(k => sw(k, 'minus')).join('');
-  }
+  function buildTileForm() {}
   function loadTileIntoForm() {
-    const t = state.tile;
+    const t = state.tile, k = TILE_KINDS[t.kind];
     $$('[data-t]').forEach(el => {
       const v = t[el.dataset.t];
       if (document.activeElement !== el || el.value !== String(v)) el.value = v ?? '';
     });
-    $('#tKind').textContent = TILE_KIND_LABEL[t.kind];
-    $('#tResGroup').hidden = t.kind !== 'resource';
-    $('#tSetGroup').hidden = !(t.kind === 'village' || t.kind === 'city');
-    $('#tService').textContent = t.kind === 'city' ? 'all services' : t.kind === 'village' ? SERVICES[t.service].label.toLowerCase() : '';
-    $('#tServiceHint').textContent = t.kind === 'city'
-      ? 'The city offers all four services. Its HP is the base plus the bonus for each hero in the game.'
-      : `Each village offers one service; this one is ${t.kind === 'village' ? SERVICES[t.service].label : ''}. Its HP is the base plus the bonus for each hero in the game.`;
-    $$('#tPlus .sw').forEach(b => { b.setAttribute('aria-checked', String(b.dataset.plus === t.plus)); });
-    $$('#tMinus .sw').forEach(b => { b.setAttribute('aria-checked', String(b.dataset.minus === t.minus)); b.disabled = b.dataset.minus === t.plus || readOnly; });
+    $('#tKind').textContent = `${SIDE_LABEL[t.side].toLowerCase()} ${k.label.toLowerCase()}`;
+    $('#tHp').textContent = `HP ${k.hp}`;
+    const count = state.tiles.filter(x => x.side === t.side && x.kind === t.kind && (t.kind !== 'resource' || x.element === t.element)).length;
+    $('#tPoolInfo').textContent = `One of ${count} ${t.kind === 'resource' ? COLORS[t.element].name + ' resource' : k.label.toLowerCase()} tile${count === 1 ? '' : 's'} in the ${SIDE_LABEL[t.side].toLowerCase()} pool of 27. ` +
+      `Its HP is rolled (${k.hp}) when it is drawn. A figure standing on it protects it; at 0 HP it is broken and can't be picked.`;
+    $('#tGives').innerHTML = `With no rules text the tile shows: ${richText(k.gives(t), '')}`;
     $('#tArtClear').hidden = !(t.artId || t.artData);
     $('#tArtX').disabled = $('#tArtY').disabled = !(t.artId || t.artData);
     $('#tReset').disabled = readOnly || isDefault(t);
@@ -1633,6 +2050,10 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
   function loadTile(id) {
     flushTileSave();
     state.tile = clone(state.tiles.find(t => t.id === id) || state.tiles[0]);
+    if (state.tileSide !== state.tile.side) {
+      state.tileSide = state.tile.side;
+      $$('#tSide [data-side]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.side === state.tileSide)));
+    }
     loadTileIntoForm(); renderTile(); renderTileList();
   }
 
@@ -1663,6 +2084,7 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
       state.tiles[i] = body;
       if (state.tile.id === body.id) state.tile.updatedAt = body.updatedAt;
       if (!db) { if (useIdb) await IDB.put(body, 'tiles').catch(storeFail); else writeTilesLS(); }
+      scheduleBackup();
       renderTileList();
     }).catch(writeError).finally(() => { state.tileSaving = false; state.tileTouched = false; loadTileIntoForm(); });
     return tileChain;
@@ -1685,6 +2107,7 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
       else if (useIdb) await IDB.del(id, 'tiles').catch(storeFail);
       state.tiles[state.tiles.findIndex(t => t.id === id)] = def;
       if (!db && !useIdb) writeTilesLS();
+      scheduleBackup();
     }).catch(writeError).finally(() => {
       state.tileTouched = false; state.tile = clone(def);
       loadTileIntoForm(); renderTile(); renderTileList();
@@ -1744,16 +2167,11 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
       tileChanged();
       if (el.dataset.t === 'name') renderTileList();
     });
-    for (const [sel, key] of [['#tPlus', 'plus'], ['#tMinus', 'minus']]) {
-      $(sel).addEventListener('click', e => {
-        const b = e.target.closest('.sw'); if (!b || b.disabled || readOnly) return;
-        const t = state.tile;
-        t[key] = b.dataset[key];
-        // Picking the + element the − resource already has swaps them, so the two always differ.
-        if (key === 'plus' && t.minus === t.plus) t.minus = TILE_BY_ID[t.id].plus !== t.plus ? TILE_BY_ID[t.id].plus : ORDER.find(k => k !== t.plus);
-        loadTileIntoForm(); tileChanged(); renderTileList();
-      });
-    }
+    $('#tSide').addEventListener('click', e => { const b = e.target.closest('[data-side]'); if (b) setTileSide(b.dataset.side); });
+    $('#tView').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) setTileView(b.dataset.view); });
+    $('#tPool').addEventListener('click', e => {
+      const b = e.target.closest('[data-tile]'); if (b && b.dataset.tile !== state.tile.id) loadTile(b.dataset.tile);
+    });
     $('#tileList').addEventListener('click', e => {
       const b = e.target.closest('[data-tile]'); if (b && b.dataset.tile !== state.tile.id) loadTile(b.dataset.tile);
     });
@@ -1815,7 +2233,33 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
       if (el.type === 'checkbox') v = el.checked;
       else if (el.type === 'number' || el.type === 'range') v = clamp(v, +el.min || -99, +el.max || 99, 0);
       setPath(state.card, el.dataset.f, v);
+      // A new deck sets the card type that goes with it: items are items, lackeys are lackeys, and a skill is never either.
+      if (el.dataset.f === 'deck') {
+        const c = state.card;
+        if (v.startsWith('item:')) c.kind = 'item';
+        else if (v.startsWith('lackey:')) c.kind = 'lackey';
+        else if (v.startsWith('class:') && (c.kind === 'item' || c.kind === 'lackey')) c.kind = 'spell';
+        loadIntoForm();
+      }
       changed();
+    });
+    $('#pickBand').addEventListener('click', e => {
+      const b = e.target.closest('.kp'); if (!b || readOnly) return;
+      state.card.band = b.dataset.b; state.card.ap = BANDS[b.dataset.b].ap; loadIntoForm(); changed();
+    });
+    $('#arenas').addEventListener('click', e => {
+      const a = e.target.closest('.arena'); if (!a || readOnly) return;
+      const c = state.card, g = a.dataset.g;
+      // Only the Heroes / Villain switch counts as a side pick: the .arena itself carries data-side too, for its colour.
+      const cell = e.target.closest('.ac'), who = e.target.closest('.sidepick [data-side]');
+      if (who) c[a.dataset.s] = who.dataset.side;
+      else if (cell) {
+        const n = +cell.dataset.n;
+        c[g] = c[g].includes(n) ? c[g].filter(x => x !== n) : [...c[g], n].sort((x, y) => x - y);
+      } else if (e.target.closest('[data-all]')) c[g] = ARENA_ALL.slice();
+      else if (e.target.closest('[data-none]')) c[g] = [];
+      else return;
+      loadIntoForm(); changed();
     });
     $('#swatches').addEventListener('click', e => {
       const b = e.target.closest('.sw'); if (!b || readOnly) return;
@@ -1942,9 +2386,38 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
     });
   }
 
+  // ---------- the arena deck that ships with the app ----------
+  // The first time this version opens in a browser, the saved deck is replaced by decks/starter-deck.js: the arena
+  // skills (3 per class, 5 for the Shaman, 5 for the Lich). Every card saved before is deleted for good, as the designer
+  // asked (2026-12-06). It happens once: a mark in the same storage as the deck stops it from running again, so cards
+  // made or edited afterwards are kept. Raise ARENA_DECK to replace the deck once more with a newer starter deck.
+  const ARENA_DECK = 2;
+  async function seedArenaDeck() {
+    const starter = window.FORGE_STARTER_DECK;
+    if (!starter || !Array.isArray(starter.cards)) return;
+    let done = 0;
+    try { done = useIdb ? ((await IDB.get('arenaDeck', 'meta')) || {}).v || 0 : +localStorage.getItem('spellcard-forge.arena-deck') || 0; } catch {}
+    if (done >= ARENA_DECK) return;
+    const removed = state.deck.length;
+    const fresh = starter.cards.filter(o => o && o.id).map(fromStore);
+    state.deck = fresh; sortDeck();
+    if (useIdb) {
+      await IDB.clear('cards').catch(storeFail);
+      for (const c of fresh) await IDB.put(c).catch(storeFail);
+      await IDB.put({ id: 'arenaDeck', v: ARENA_DECK }, 'meta').catch(() => {});
+    } else {
+      writeLS();
+      try { localStorage.setItem('spellcard-forge.arena-deck', String(ARENA_DECK)); } catch {}
+    }
+    try { localStorage.removeItem(FILTER_KEY); } catch {}
+    state.filter = 'all';
+    scheduleBackup();
+    toast(`Loaded the ${fresh.length} arena skills.` + (removed ? ` The ${removed} card${removed === 1 ? '' : 's'} saved here before ${removed === 1 ? 'was' : 'were'} deleted.` : ''));
+  }
+
   // ---------- boot ----------
   async function boot() {
-    makeNoise(); buildStatic(); bind(); buildTileForm(); bindTiles();
+    makeNoise(); buildStatic(); bind(); buildTileForm(); bindTiles(); bindBackup();
     let savedMode = 'cards';
     try { savedMode = localStorage.getItem(MODE_KEY) === 'tiles' ? 'tiles' : 'cards'; } catch {}
     setMode(savedMode);
@@ -1963,7 +2436,7 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
     const useCap = window.claude && typeof window.claude.use === 'function' ? n => window.claude.use(n).catch(() => null) : null;
     // The installable copy (index.html with a manifest) caches its files so it opens without a connection.
     if ('serviceWorker' in navigator && document.querySelector('link[rel="manifest"]')) navigator.serviceWorker.register('sw.js').catch(() => {});
-    if (!useCap) { state.deck = await readLocal(); sortDeck(); renderDeck(); openFirst(); setTiles(await readLocalTiles()); return; }
+    if (!useCap) { await loadBackupLink(); state.deck = await readLocal(); await seedArenaDeck(); sortDeck(); renderDeck(); openFirst(); setTiles(await readLocalTiles()); return; }
     const [d, dl, as, us] = await Promise.all(['db', 'downloads', 'assets', 'user'].map(useCap));
     db = d; downloads = dl; assets = as;
     if (us) { try { if (await us.can('data.write') === false) readOnly = true; } catch {} }
@@ -1975,7 +2448,7 @@ body:not([data-mode="tiles"]) .tile-only{display:none!important}
       }, () => toast('The deck stopped syncing. Reload the page to reconnect.'));
       db.collection('tiles').onSnapshot(snap => setTiles(snap.docs.map(doc => ({ ...doc.data(), id: doc.id }))),
         () => toast('The tiles stopped syncing. Reload the page to reconnect.'));
-    } else { state.deck = await readLocal(); sortDeck(); openFirst(); setTiles(await readLocalTiles()); }
+    } else { await loadBackupLink(); state.deck = await readLocal(); await seedArenaDeck(); sortDeck(); openFirst(); setTiles(await readLocalTiles()); }
     renderDeck(); updateStatus(); loadIntoForm();
     if (readOnly) $$('.editor input, .editor textarea, .editor select, .editor button').forEach(el => el.disabled = true);
   }
